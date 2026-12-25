@@ -58,15 +58,14 @@ they are still included in remediation.
 - New remote screenshot origins must be added explicitly to `next.config.ts`;
   never restore wildcard hosts or enable local-IP optimization.
 
-## Stable-release compatibility exception
+## Resolved compatibility exception
 
-`@hookform/resolvers` uses 5.9.2, the newest compatible stable 5.x release.
-Version 6.0.0 fails npm 11.19.1 peer resolution both against the existing
-lockfile and in a clean manifest-only install: its optional Effect 4 peer
-conflicts with the Effect 3 adapters reached through `@typeschema/main`.
-The application uses the Zod resolver, not those adapters. Do not bypass
-the conflict with `--force` or `--legacy-peer-deps`; revisit 6.x when its
-published peer dependency tree can be installed cleanly.
+`@hookform/resolvers` was held at 5.9.2 because the optional Effect 4 peer in
+6.0.0 conflicted with the Effect 3 adapters reached through `@typeschema/main`.
+Later releases no longer declare the `@typeschema/main` peer, so 7.x installs
+cleanly without `--force` or `--legacy-peer-deps`, both against the lockfile and
+in a manifest-only install. The 6.x and 7.x breaking changes affect only the
+Effect and TypeBox resolvers; the application uses the Zod resolver.
 
 ## Related migrations
 
